@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://bs5dmgorjvve0"]
+
+[ext_resource type="PackedScene" uid="uid://cs84qhhybe7i2" path="res://prefabs/player_rig.tscn" id="1_rig"]
+[ext_resource type="Script" uid="uid://cmfd7pwwgdrs0" path="res://scripts/target_scorer.gd" id="2_scorer"]
+[ext_resource type="Script" uid="uid://dob2buunuafmf" path="res://scripts/main.gd" id="3_devol"]
+[ext_resource type="Script" uid="uid://c155r07ijpuju" path="res://scripts/throw_logger.gd" id="4_logger"]
+[ext_resource type="Script" uid="uid://bicnjjgviasjl" path="res://scripts/trajectory_preview.gd" id="5_preview"]
+[ext_resource type="Script" uid="uid://bnqpdi3pgoxu5" path="res://scripts/dart_trail.gd" id="6_trail"]
+[ext_resource type="Script" uid="uid://rhxv3dtkdcn3" path="res://scripts/hit_feedback.gd" id="7_hits"]
+[ext_resource type="Script" uid="uid://du8e71yxhegux" path="res://scripts/fig1_overlay.gd" id="8_fig1"]
+[ext_resource type="PackedScene" path="res://prefabs/demo_hud.tscn" id="10_hud"]
+[ext_resource type="PackedScene" uid="uid://nhfyow83ehpu" path="res://Room.tscn" id="11_room"]
+[ext_resource type="Texture2D" uid="uid://dyj2vktox7weg" path="res://art/poster_group.jpeg" id="20_poster_group"]
+[ext_resource type="Texture2D" uid="uid://ct2oyg1xuu1wp" path="res://art/poster_peyman.jpeg" id="21_poster_peyman"]
+[ext_resource type="Script" uid="uid://co05dyg6u2hli" path="res://scripts/study/study_panel.gd" id="30_panel"]
+[ext_resource type="Script" uid="uid://dymhp6tf3lo15" path="res://scripts/study/study_pointer.gd" id="31_pointer"]
+[ext_resource type="Script" uid="uid://lyiqh0l0d8y8" path="res://scripts/study/study_controller.gd" id="32_study"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oeq8l"]
+albedo_color = Color(0.08235294, 0.047058824, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ql73s"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cork"]
+albedo_color = Color(0.78, 0.5, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_backing"]
+material = SubResource("StandardMaterial3D_cork")
+size = Vector3(1, 1, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pole"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+material = SubResource("StandardMaterial3D_pole")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.23
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_pole")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0s4m"]
+albedo_color = Color(0.9372549, 0.047058824, 0.02745098, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t3l0f"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ev7uf"]
+albedo_color = Color(0.98039216, 0.9764706, 0.03529412, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q4a4f"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.01
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.16, 0.1, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="Frame_poster_group"]
+material = SubResource("Mat_frame")
+size = Vector3(0.83, 1.08, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="Mat_poster_group"]
+albedo_texture = ExtResource("20_poster_group")
+
+[sub_resource type="QuadMesh" id="Quad_poster_group"]
+material = SubResource("Mat_poster_group")
+size = Vector2(0.75, 1)
+
+[sub_resource type="BoxMesh" id="Frame_poster_peyman"]
+material = SubResource("Mat_frame")
+size = Vector3(0.51, 0.86, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="Mat_poster_peyman"]
+albedo_texture = ExtResource("21_poster_peyman")
+
+[sub_resource type="QuadMesh" id="Quad_poster_peyman"]
+material = SubResource("Mat_poster_peyman")
+size = Vector2(0.45, 0.8)
+
+[node name="Main" type="Node3D" unique_id=1000654506]
+script = ExtResource("3_devol")
+
+[node name="Room" parent="." unique_id=1838275519 instance=ExtResource("11_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, -0.05)
+
+[node name="PlayerRig" parent="." unique_id=1628146119 instance=ExtResource("1_rig")]
+
+[node name="TargetScorer" type="Node" parent="." unique_id=72850043]
+script = ExtResource("2_scorer")
+
+[node name="TestBoard" type="MeshInstance3D" parent="." unique_id=1775800379]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.73, -2.37)
+material_override = SubResource("StandardMaterial3D_oeq8l")
+mesh = SubResource("CylinderMesh_ql73s")
+
+[node name="BoardStand" type="Node3D" parent="." unique_id=1520663148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.401)
+
+[node name="Backing" type="MeshInstance3D" parent="BoardStand" unique_id=1309522286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.73, 0)
+mesh = SubResource("BoxMesh_backing")
+
+[node name="Post" type="MeshInstance3D" parent="BoardStand" unique_id=1915374409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615, -0.02)
+mesh = SubResource("CylinderMesh_post")
+
+[node name="Base" type="MeshInstance3D" parent="BoardStand" unique_id=1141809357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.02)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Ring20" type="MeshInstance3D" parent="." unique_id=1132806056]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.73, -2.369)
+material_override = SubResource("StandardMaterial3D_v0s4m")
+mesh = SubResource("CylinderMesh_t3l0f")
+
+[node name="Ring10" type="MeshInstance3D" parent="." unique_id=1476013532]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.73, -2.368)
+material_override = SubResource("StandardMaterial3D_ev7uf")
+mesh = SubResource("CylinderMesh_q4a4f")
+
+[node name="DebugLabel" type="Label3D" parent="." unique_id=601743649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.5, -1.5)
+visible = false
+pixel_size = 0.0025
+billboard = 1
+text = "debug
+"
+font_size = 24
+
+[node name="ThrowLogger" type="Node" parent="." unique_id=177916245 node_paths=PackedStringArray("tracker")]
+script = ExtResource("4_logger")
+tracker = NodePath("../PlayerRig/VelocityTracker")
+autostart = false
+
+[node name="TrajectoryPreview" type="Node3D" parent="." unique_id=212660751 node_paths=PackedStringArray("tracker")]
+script = ExtResource("5_preview")
+tracker = NodePath("../PlayerRig/VelocityTracker")
+
+[node name="DartTrail" type="Node3D" parent="." unique_id=1807226236]
+script = ExtResource("6_trail")
+
+[node name="HitFeedback" type="Node3D" parent="." unique_id=1395707245]
+script = ExtResource("7_hits")
+
+[node name="Fig1Overlay" type="Node3D" parent="." unique_id=2085071199]
+script = ExtResource("8_fig1")
+
+[node name="DemoHUD" parent="." unique_id=1354169424 instance=ExtResource("10_hud")]
+transform = Transform3D(2.2552648, 0, 0.82084, 0, 2.4, 0, -0.82084, 0, 2.2552648, -1.35, 1.72, -2.79)
+
+[node name="Paintings" type="Node3D" parent="." unique_id=90664561]
+
+[node name="PosterGroup" type="Node3D" parent="Paintings" unique_id=736946047]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.136, 1.65, -0.02)
+
+[node name="Frame" type="MeshInstance3D" parent="Paintings/PosterGroup" unique_id=2070136244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012)
+mesh = SubResource("Frame_poster_group")
+
+[node name="Picture" type="MeshInstance3D" parent="Paintings/PosterGroup" unique_id=294948516]
+mesh = SubResource("Quad_poster_group")
+
+[node name="PosterPeyman" type="Node3D" parent="Paintings" unique_id=1407908631]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.85, 1.45, 2.928)
+
+[node name="Frame" type="MeshInstance3D" parent="Paintings/PosterPeyman" unique_id=1179501170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012)
+mesh = SubResource("Frame_poster_peyman")
+
+[node name="Picture" type="MeshInstance3D" parent="Paintings/PosterPeyman" unique_id=1419940932]
+mesh = SubResource("Quad_poster_peyman")
+
+[node name="StudyPanel" type="Node3D" parent="." unique_id=1107622659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, -1)
+script = ExtResource("30_panel")
+
+[node name="StudyPointer" type="Node3D" parent="." unique_id=563467297 node_paths=PackedStringArray("rig", "panel")]
+script = ExtResource("31_pointer")
+rig = NodePath("../PlayerRig")
+panel = NodePath("../StudyPanel")
+
+[node name="StatusLabel" type="Label3D" parent="." unique_id=2010329794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.42, -2.36)
+pixel_size = 0.002
+text = "Dart 1 / 5"
+font_size = 70
+outline_size = 14
+
+[node name="StudyController" type="Node" parent="." unique_id=854101682 node_paths=PackedStringArray("rig", "spawner", "scorer", "logger", "panel", "pointer", "status_label")]
+script = ExtResource("32_study")
+rig = NodePath("../PlayerRig")
+spawner = NodePath("../PlayerRig/DartSpawner")
+scorer = NodePath("../TargetScorer")
+logger = NodePath("../ThrowLogger")
+panel = NodePath("../StudyPanel")
+pointer = NodePath("../StudyPointer")
+status_label = NodePath("../StatusLabel")
+
+[editable path="PlayerRig"]

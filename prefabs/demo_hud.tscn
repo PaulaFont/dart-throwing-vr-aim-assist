@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/demo_hud.gd" id="1_hud"]
+[ext_resource type="FontFile" path="res://fonts/Montserrat-Medium.ttf" id="2_font"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bg"]
+shading_mode = 0
+albedo_color = Color(0.06, 0.08, 0.14, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bg"]
+material = SubResource("StandardMaterial3D_bg")
+size = Vector2(0.56, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.2, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_accent"]
+material = SubResource("StandardMaterial3D_accent")
+size = Vector2(0.56, 0.016)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+shading_mode = 0
+albedo_color = Color(0.22, 0.26, 0.36, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_line"]
+material = SubResource("StandardMaterial3D_line")
+size = Vector2(0.5, 0.003)
+
+[node name="DemoHUD" type="Node3D"]
+script = ExtResource("1_hud")
+
+[node name="Background" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_bg")
+
+[node name="AccentBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.222, 0.001)
+mesh = SubResource("QuadMesh_accent")
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.18, 0.002)
+pixel_size = 0.001
+modulate = Color(0.75, 0.8, 0.9, 1)
+text = "SCOREBOARD"
+font = ExtResource("2_font")
+font_size = 28
+horizontal_alignment = 0
+
+[node name="AssistBadge" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.18, 0.002)
+pixel_size = 0.001
+text = "ASSIST ON"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 2
+
+[node name="Total" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.085, 0.002)
+pixel_size = 0.001
+text = "0"
+font = ExtResource("2_font")
+font_size = 110
+horizontal_alignment = 0
+
+[node name="TotalCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.02, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "POINTS"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 0
+
+[node name="Last" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.09, 0.002)
+pixel_size = 0.001
+text = "-"
+font = ExtResource("2_font")
+font_size = 64
+horizontal_alignment = 2
+
+[node name="LastCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.02, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "LAST THROW"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 2
+
+[node name="Divider" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008, 0.001)
+mesh = SubResource("QuadMesh_line")
+
+[node name="Throws" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, -0.058, 0.002)
+pixel_size = 0.001
+text = "0"
+font = ExtResource("2_font")
+font_size = 36
+
+[node name="ThrowsCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, -0.098, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "THROWS"
+font = ExtResource("2_font")
+font_size = 24
+
+[node name="HitRate" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.058, 0.002)
+pixel_size = 0.001
+text = "-"
+font = ExtResource("2_font")
+font_size = 36
+
+[node name="HitRateCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.098, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "HIT RATE"
+font = ExtResource("2_font")
+font_size = 24
+
+[node name="OffCentre" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.058, 0.002)
+pixel_size = 0.001
+text = "-"
+font = ExtResource("2_font")
+font_size = 36
+
+[node name="OffCentreCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, -0.098, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "OFF CENTRE"
+font = ExtResource("2_font")
+font_size = 24
+
+[node name="HistoryCaption" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.152, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "LAST 10"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 0
+
+[node name="History" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.152, 0.002)
+
+[node name="Streak" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.2, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "STREAK 0"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 0
+
+[node name="Wrist" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.2, 0.002)
+pixel_size = 0.001
+modulate = Color(0.55, 0.6, 0.7, 1)
+text = "WRIST x2.5"
+font = ExtResource("2_font")
+font_size = 24
+horizontal_alignment = 2

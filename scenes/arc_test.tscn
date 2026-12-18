@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://scripts/arc_test.gd" id="2_arctest"]
+
+[node name="ArcTest" instance=ExtResource("1_main")]
+
+[node name="ArcTestSetup" type="Node3D" parent="." node_paths=PackedStringArray("spawner", "info")]
+script = ExtResource("2_arctest")
+spawner = NodePath("../PlayerRig/DartSpawner")
+info = NodePath("../ArcTestInfo")
+
+[node name="ArcTestInfo" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -2.9)
+pixel_size = 0.002
+font_size = 56
+outline_size = 10
+text = "Aim with the arc and throw."

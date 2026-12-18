@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbvr14qbhuv6c"]
+
+[ext_resource type="PackedScene" uid="uid://bbqce4ch47vy6" path="res://Assets/Izakaya_Asset Pack_free_1.2/Izakaya_Asset Pack_free_1.2/gltf/FloorTile_S.gltf" id="1_mpbev"]
+[ext_resource type="PackedScene" uid="uid://d1a742b0jdsw3" path="res://Assets/Sushi_Asset Pack_free_1.2/Sushi_Asset Pack_free_1.2/gltf/PlateG.gltf" id="2_8t41b"]
+
+[sub_resource type="Skin" id="Skin_amx8r"]
+
+[node name="FloorTile_S2" unique_id=589275032 instance=ExtResource("1_mpbev")]
+
+[node name="FloorTile_S" parent="." index="0" unique_id=129300471]
+transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0, 0.9, 0)
+skin = SubResource("Skin_amx8r")
+
+[node name="stand" type="Node3D" parent="." index="1" unique_id=810743472]
+transform = Transform3D(1, -8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -8.742278e-08, 7.642742e-15, -1, 0.5, 0, 0.5)
+
+[node name="PlateG2" parent="stand" index="0" unique_id=1901911539 instance=ExtResource("2_8t41b")]
+transform = Transform3D(1, -6.6814974e-22, 0, -6.6814974e-22, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="stand" index="1" unique_id=358132180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+size = Vector3(0.1, 0.9, 0.1)

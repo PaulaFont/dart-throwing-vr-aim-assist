@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dart.gd" id="1_a0u7x"]
+[ext_resource type="PackedScene" path="res://art/dart.glb" id="2_sl5x0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bs8rd"]
+radius = 0.004
+height = 0.15
+
+[node name="Dart" type="RigidBody3D" unique_id=575586121]
+collision_layer = 4
+collision_mask = 3
+mass = 0.025
+lock_rotation = true
+freeze_mode = 1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_a0u7x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1615932285]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.075)
+shape = SubResource("CapsuleShape3D_bs8rd")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1985974502]
+
+[node name="Model" type="Node3D" parent="Visual" unique_id=2045886321 instance=ExtResource("2_sl5x0")]
+transform = Transform3D(0.034236275, 0, 0, 0, 0.034236275, 0, 0, 0, 0.034236275, 0, -0.32294643, 0.31693593)

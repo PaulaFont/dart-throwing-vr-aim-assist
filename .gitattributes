@@ -1,0 +1,14 @@
+# Godot writes LF line endings. Keep LF in every working copy so Windows and
+# macOS/Linux teammates don't get line-ending-only diffs on .tscn/.import files.
+* text=auto eol=lf
+
+*.glb binary
+*.gltf -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.ogg binary
+*.ttf binary
+*.pdf binary
+*.scn binary
+*.res binary

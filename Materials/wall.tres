@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c357lkv1ndq3f"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_1fwau"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jdka8"]
+
+[resource]
+albedo_color = Color(0.8578627, 0.6859019, 0.61543244, 1)
+albedo_texture = SubResource("CanvasTexture_1fwau")
+roughness_texture = SubResource("CanvasTexture_jdka8")

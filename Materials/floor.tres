@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d23cejly5kaso"]
+
+[ext_resource type="Texture2D" uid="uid://da2ryqjug5vj8" path="res://art/dartboard_numbered_0.jpg" id="1_hayvq"]
+
+[resource]
+albedo_color = Color(0.2901961, 0.20392157, 0.14901961, 1)
+albedo_texture = ExtResource("1_hayvq")

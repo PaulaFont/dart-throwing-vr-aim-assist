@@ -1,0 +1,31 @@
+# Godot
+.godot/
+.import/
+*.translation
+
+# Android build template and exported builds
+android/
+*.apk
+*.aab
+*.idsig
+
+# Credentials (Godot keeps export passwords outside the preset, but never commit keys)
+*.keystore
+*.jks
+.godot/export_credentials.cfg
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# User study data pulled from the headset: contains participant names, never commit.
+# The .gdignore keeps Godot from importing the CSV files into the build.
+study_data/*
+!study_data/.gdignore
+!study_data/README.md
+
+# Python
+__pycache__/

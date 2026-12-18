@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c3115aws7fvlq"]
+
+[ext_resource type="Texture2D" uid="uid://88u74bbmeh0c" path="res://Assets/Sushi_Asset Pack_free_1.2/Sushi_Asset Pack_free_1.2/ColorAtlas.png" id="1_i44tu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1rs5"]
+atlas = ExtResource("1_i44tu")
+region = Rect2(0, 1154, 128.37344, 377.76038)
+
+[resource]
+albedo_color = Color(0.28289634, 0.096643604, 0, 1)
+albedo_texture = SubResource("AtlasTexture_x1rs5")

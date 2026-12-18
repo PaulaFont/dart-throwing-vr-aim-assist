@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cs84qhhybe7i2"]
+
+[ext_resource type="Script" uid="uid://chm74v7h5mm8w" path="res://scripts/player_rig.gd" id="1_vwqiv"]
+[ext_resource type="Script" path="res://scripts/position_lock.gd" id="2_plock"]
+[ext_resource type="Script" path="res://scripts/dart_spawner.gd" id="6_spawn"]
+[ext_resource type="Script" uid="uid://bvagvprwai07n" path="res://scripts/velocity_tracker.gd" id="7_track"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="3_rhvbn"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="5_qxkev"]
+
+[node name="PlayerRig" type="XROrigin3D" unique_id=1145953220]
+script = ExtResource("1_vwqiv")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=989205243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="LeftController" type="XRController3D" parent="." unique_id=453511865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+tracker = &"left_hand"
+pose = &"default"
+
+[node name="LeftHand" parent="LeftController" unique_id=1789335846 instance=ExtResource("3_rhvbn")]
+
+[node name="GripAnchor" type="Marker3D" parent="LeftController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)
+gizmo_extents = 0.05
+
+[node name="RightController" type="XRController3D" parent="." unique_id=153465955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+tracker = &"right_hand"
+pose = &"default"
+
+[node name="RightHand" parent="RightController" unique_id=1894377462 instance=ExtResource("5_qxkev")]
+
+[node name="GripAnchor" type="Marker3D" parent="RightController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)
+gizmo_extents = 0.05
+
+[node name="PositionLock" type="Node" parent="."]
+script = ExtResource("2_plock")
+
+[node name="VelocityTracker" type="Node" parent="."]
+process_priority = -50
+script = ExtResource("7_track")
+
+[node name="DartSpawner" type="Node" parent="."]
+script = ExtResource("6_spawn")
